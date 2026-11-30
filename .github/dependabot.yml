@@ -22,7 +22,7 @@ updates:
           - "mocha"
           - "chai*"
           - "sinon*"
-          - "nyc"
+          - "c8*"
           - "@cucumber/*"
           - "@playwright/*"
           - "playwright-core"
