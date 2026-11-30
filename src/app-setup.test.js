@@ -1,4 +1,4 @@
-import * as AppSetup from "./app-setup.js";
+import { appSetup } from "./app-setup.js";
 import path from "node:path";
 import { sessionConfig } from "./session-config.js";
 import commonExpress from "@govuk-one-login/di-ipv-cri-common-express";
@@ -42,7 +42,7 @@ describe("app-setup", () => {
 
   describe("setup app", () => {
     it("should set GTM variables", () => {
-      AppSetup.init(app);
+      appSetup.configureApp(app);
 
       sinon.assert.calledWith(
         app.set,
@@ -60,7 +60,7 @@ describe("app-setup", () => {
     });
 
     it("should set Device Intelligence  variables", () => {
-      AppSetup.init(app);
+      appSetup.configureApp(app);
 
       sinon.assert.calledWith(
         app.set,
@@ -85,7 +85,7 @@ describe("app-setup", () => {
     });
 
     it("should set API config variables", () => {
-      AppSetup.init(app);
+      appSetup.configureApp(app);
 
       sinon.assert.calledWith(app.set, "API.BASE_URL", "http://localhost:5007");
       sinon.assert.calledWith(app.set, "API.PATHS.SESSION", "/session");
@@ -97,13 +97,13 @@ describe("app-setup", () => {
     });
 
     it("should set Oauth paths", () => {
-      AppSetup.init(app);
+      appSetup.configureApp(app);
 
       sinon.assert.calledWith(app.set, "APP.PATHS.ENTRYPOINT", "/");
     });
 
     it("should set application config", () => {
-      const { app, router } = AppSetup.createApp(setup);
+      const { app, router } = appSetup.createApp(setup);
 
       const loggerConfig = {
         consoleLevel: "request",
@@ -151,7 +151,7 @@ describe("app-setup", () => {
     it("should set up i18next at app level in middlewareSetupFn", () => {
       const setI18n = sandbox.stub(commonExpress.lib.i18n, "setI18n");
 
-      AppSetup.createApp(setup);
+      appSetup.createApp(setup);
       const { middlewareSetupFn } = setup.firstCall.args[0];
       middlewareSetupFn(app);
 
@@ -164,7 +164,7 @@ describe("app-setup", () => {
     it("should set language toggle locals after i18next in middlewareSetupFn", () => {
       const setI18n = sandbox.stub(commonExpress.lib.i18n, "setI18n");
 
-      AppSetup.createApp(setup);
+      appSetup.createApp(setup);
       const { middlewareSetupFn } = setup.firstCall.args[0];
       middlewareSetupFn(app);
 

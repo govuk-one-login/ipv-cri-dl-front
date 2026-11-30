@@ -3,13 +3,13 @@ import "express-async-errors";
 import appConfig from "./lib/config.js";
 import commonExpress from "@govuk-one-login/di-ipv-cri-common-express";
 
-import * as RoutingService from "./router.js";
-import * as AppSetup from "./app-setup.js";
+import { routerConfig } from "./router.js";
+import { appSetup } from "./app-setup.js";
 
 const { PORT } = appConfig;
 const { setup } = commonExpress.bootstrap;
 
-const { app, router } = AppSetup.createApp(setup);
+const { app, router } = appSetup.createApp(setup);
 
 app.get("nunjucks").addGlobal("getContext", function () {
   return {
@@ -18,8 +18,8 @@ app.get("nunjucks").addGlobal("getContext", function () {
   };
 });
 
-AppSetup.init(app);
-RoutingService.init(router);
+appSetup.configureApp(app);
+routerConfig.configureRouter(router);
 
 /* Server configuration */
 const server = app.listen(PORT);
