@@ -9,23 +9,27 @@ const { getGTM, getDeviceIntelligence } = commonExpress.lib.locals;
 const setScenarioHeaders = commonExpress.lib.scenarioHeaders;
 const customFetch = commonExpress.lib.customFetch.customFetchMiddleware;
 
-export const init = (router) => {
-  router.use(getGTM);
-  router.use(frontendUiMiddlewareIdentityBypass);
-  router.use(getDeviceIntelligence);
-  router.use(setScenarioHeaders);
-  router.use(customFetch);
-  router.use(featureSet);
+export const routerConfig = {
+  configureRouter: (router) => {
+    router.use(getGTM);
+    router.use(frontendUiMiddlewareIdentityBypass);
+    router.use(getDeviceIntelligence);
+    router.use(setScenarioHeaders);
+    router.use(customFetch);
+    router.use(featureSet);
 
-  router.use("/oauth2", commonExpress.routes.oauth2);
+    router.use("/oauth2", commonExpress.routes.oauth2);
 
-  const wizardOptions = {
-    name: "cri-driving-licence-front",
-    journeyName: "drivingLicence",
-    templatePath: "driving-licence"
-  };
+    const wizardOptions = {
+      name: "cri-driving-licence-front",
+      journeyName: "drivingLicence",
+      templatePath: "driving-licence"
+    };
 
-  router.use(wizard(steps, fields, wizardOptions));
+    router.use(wizard(steps, fields, wizardOptions));
 
-  router.use(commonExpress.lib.errorHandling.redirectAsErrorToCallback);
+    router.use(commonExpress.lib.errorHandling.redirectAsErrorToCallback);
+
+    return router;
+  }
 };
