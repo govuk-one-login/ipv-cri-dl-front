@@ -1,5 +1,5 @@
-const BaseController = require("hmpo-form-wizard").Controller;
-const ValidateController = require("./validate");
+import wizard from "hmpo-form-wizard";
+import { ValidateController } from "./validate.js";
 
 const SESSION_ID = "drivingLicence123";
 
@@ -47,8 +47,8 @@ describe("validate controller", () => {
 
   afterEach(() => sandbox.restore());
 
-  it("should be an instance of BaseController", () => {
-    expect(validate).to.be.an.instanceof(BaseController);
+  it("should be an instance of wizard.Controller", () => {
+    expect(validate).to.be.an.instanceof(wizard.Controller);
   });
 
   it("POSTs API with session model data", async () => {
