@@ -1,8 +1,6 @@
 import wizard from "hmpo-form-wizard";
 import { LicenceIssuerController } from "./licence-issuer.js";
 
-const BaseController = wizard.Controller;
-
 describe("licence issuer controller", () => {
   const licenceIssuerController = new LicenceIssuerController({
     route: "/test"
@@ -22,8 +20,8 @@ describe("licence issuer controller", () => {
   });
   afterEach(() => sandbox.restore());
 
-  it("should be an instance of BaseController", () => {
-    expect(licenceIssuerController).to.be.an.instanceOf(BaseController);
+  it("should be an instance of wizard.Controller", () => {
+    expect(licenceIssuerController).to.be.an.instanceOf(wizard.Controller);
   });
 
   it("should throw an error if action is invalid", async () => {

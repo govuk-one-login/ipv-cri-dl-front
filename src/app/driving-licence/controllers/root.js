@@ -3,9 +3,7 @@ import appConfig from "../../../lib/config.js";
 import { personInfoClient } from "../clients/person-info.client.js";
 import LOGGER from "../../../utils/logger.js";
 
-const BaseController = wizard.Controller;
-
-export class RootController extends BaseController {
+export class RootController extends wizard.Controller {
   async saveValues(req, res, next) {
     req.sessionModel.reset();
     req.sessionModel.set("isAuthSourceRoute", false);

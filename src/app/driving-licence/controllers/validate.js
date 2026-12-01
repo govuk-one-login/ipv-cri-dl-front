@@ -4,7 +4,6 @@ import { createPersonalDataHeaders } from "@govuk-one-login/frontend-passthrough
 import LOGGER from "../../../utils/logger.js";
 import { checkDrivingLicenceClient } from "../clients/check-driving-licence.client.js";
 
-const BaseController = wizard.Controller;
 const {
   API: {
     BASE_URL,
@@ -12,7 +11,7 @@ const {
   }
 } = appConfig;
 
-export class ValidateController extends BaseController {
+export class ValidateController extends wizard.Controller {
   async saveValues(req, res, callback) {
     const firstName = req.sessionModel.get("firstName");
     const middleNames = req.sessionModel.get("middleNames");

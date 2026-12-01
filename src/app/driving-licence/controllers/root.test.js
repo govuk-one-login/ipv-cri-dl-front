@@ -2,8 +2,6 @@ import { RootController } from "./root.js";
 import wizard from "hmpo-form-wizard";
 import appConfig from "../../../lib/config.js";
 
-const BaseController = wizard.Controller;
-
 const VALID_RESPONSE = {
   name: [
     {
@@ -47,8 +45,8 @@ describe("root controller", () => {
 
   afterEach(() => sandbox.restore());
 
-  it("should be an instance of BaseController", () => {
-    expect(root).to.be.an.instanceof(BaseController);
+  it("should be an instance of wizard.Controller", () => {
+    expect(root).to.be.an.instanceof(wizard.Controller);
   });
 
   it("skips person-info call and sets isAuthSourceRoute=false when AUTH_SOURCE_ENABLED is false", async () => {

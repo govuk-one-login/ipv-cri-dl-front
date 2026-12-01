@@ -1,8 +1,6 @@
 import wizard from "hmpo-form-wizard";
 import { DrivingLicenceDetailsController } from "./details.js";
 
-const BaseController = wizard.Controller;
-
 describe("details controller", () => {
   const details = new DrivingLicenceDetailsController({ route: "/test" });
 
@@ -20,8 +18,8 @@ describe("details controller", () => {
   });
   afterEach(() => sandbox.restore());
 
-  it("should be an instance of BaseController", () => {
-    expect(details).to.be.an.instanceOf(BaseController);
+  it("should be an instance of wizard.Controller", () => {
+    expect(details).to.be.an.instanceOf(wizard.Controller);
   });
 
   it("should clear showRetryMessage in session", async () => {
