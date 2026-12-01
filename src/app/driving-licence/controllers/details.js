@@ -3,10 +3,9 @@ import wizard from "hmpo-form-wizard";
 
 import hmpoComponents from "hmpo-components";
 const { mixins } = hmpoComponents;
-const BaseController = wizard.Controller;
 
 const DateControllerMixin = mixins.Date;
-const DateController = DateControllerMixin(BaseController);
+const DateController = DateControllerMixin(wizard.Controller);
 
 export class DrivingLicenceDetailsController extends DateController {
   _padYear(value, offset) {

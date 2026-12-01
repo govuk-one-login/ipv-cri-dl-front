@@ -1,8 +1,6 @@
 import wizard from "hmpo-form-wizard";
 import { ConsentController } from "./consent.js";
 
-const BaseController = wizard.Controller;
-
 describe("consent controller", () => {
   const consentController = new ConsentController({
     route: "/test"
@@ -22,8 +20,8 @@ describe("consent controller", () => {
   });
   afterEach(() => sandbox.restore());
 
-  it("should be an instance of BaseController", () => {
-    expect(consentController).to.be.an.instanceOf(BaseController);
+  it("should be an instance of wizard.Controller", () => {
+    expect(consentController).to.be.an.instanceOf(wizard.Controller);
   });
 
   it("should call the next method when posted to", async () => {

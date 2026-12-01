@@ -1,9 +1,7 @@
 import wizard from "hmpo-form-wizard";
 import LOGGER from "../../../utils/logger.js";
 
-const BaseController = wizard.Controller;
-
-export class ConsentController extends BaseController {
+export class ConsentController extends wizard.Controller {
   async saveValues(req, res, next) {
     try {
       return next();
