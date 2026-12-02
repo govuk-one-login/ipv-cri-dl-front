@@ -71,7 +71,11 @@
 
     {{ hmpoSubmit(ctx, {
       id: "continue",
-      text: translate("buttons.next")
+      text: translate("buttons.next"),
+      attributes: {
+        "data-nav": true,
+        "data-link": "/validate"
+      }
     }) }}
 
   {% endcall %}
