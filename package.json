@@ -81,7 +81,7 @@
     "hmpo-components": "8.0.6",
     "hmpo-form-wizard": "12.1.0",
     "nunjucks": "3.2.4",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   },
   "overrides": {
     "argparse": "2.0.1",
