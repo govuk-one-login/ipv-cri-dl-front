@@ -1,4 +1,4 @@
-import wizard from "hmpo-form-wizard";
+import Controller from "hmpo-form-wizard/lib/controller/index.js";
 import appConfig from "../../../lib/config.js";
 import { createPersonalDataHeaders } from "@govuk-one-login/frontend-passthrough-headers";
 import LOGGER from "../../../utils/logger.js";
@@ -11,7 +11,7 @@ const {
   }
 } = appConfig;
 
-export class ValidateController extends wizard.Controller {
+export class ValidateController extends Controller {
   async saveValues(req, res, callback) {
     const firstName = req.sessionModel.get("firstName");
     const middleNames = req.sessionModel.get("middleNames");

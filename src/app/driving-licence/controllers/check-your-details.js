@@ -1,7 +1,7 @@
+import Controller from "hmpo-form-wizard/lib/controller/index.js";
 import LOGGER from "../../../utils/logger.js";
-import wizard from "hmpo-form-wizard";
 
-export class CheckYourDetailsController extends wizard.Controller {
+export class CheckYourDetailsController extends Controller {
   async saveValues(req, res, next) {
     try {
       req.sessionModel.set("detailsNotConfirmed", undefined);

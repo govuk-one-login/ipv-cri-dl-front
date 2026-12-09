@@ -1,9 +1,9 @@
-import wizard from "hmpo-form-wizard";
+import Controller from "hmpo-form-wizard/lib/controller/index.js";
 import appConfig from "../../../lib/config.js";
 import { personInfoClient } from "../clients/person-info.client.js";
 import LOGGER from "../../../utils/logger.js";
 
-export class RootController extends wizard.Controller {
+export class RootController extends Controller {
   async saveValues(req, res, next) {
     req.sessionModel.reset();
     req.sessionModel.set("isAuthSourceRoute", false);

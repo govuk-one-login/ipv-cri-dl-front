@@ -1,7 +1,7 @@
-import wizard from "hmpo-form-wizard";
+import Controller from "hmpo-form-wizard/lib/controller/index.js";
 import LOGGER from "../../../utils/logger.js";
 
-export class LicenceIssuerController extends wizard.Controller {
+export class LicenceIssuerController extends Controller {
   async saveValues(req, res, next) {
     try {
       req.sessionModel.reset();
