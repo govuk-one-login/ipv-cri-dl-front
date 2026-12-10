@@ -255,8 +255,6 @@ export class DVADetailsEntryPage {
 
   async assertInvalidDVALicenceNumberInErrorSummary(errorSummaryText) {
     await this.page.waitForLoadState("domcontentloaded");
-    console.log("Current URL:", this.page.url());
-    console.log("Expected URL:", this.url);
     expect(await this.isCurrentPage()).to.be.true;
     expect(await this.dvaErrorSummaryBoxLicenceNumber.innerText()).to.equal(
       errorSummaryText
