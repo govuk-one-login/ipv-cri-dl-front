@@ -117,12 +117,7 @@ describe("app-bootstrap", () => {
         session: { cookieName: "service_session" },
         helmet: sinon.match.has("contentSecurityPolicy"),
         redis: false,
-        urls: {
-          public: "/public",
-          publicImages: "/public/images"
-        },
         publicDirs: ["../dist/public"],
-        publicImagesDirs: ["../dist/public/images"],
         views: [path.resolve("node_modules/@govuk-one-login/"), "views"],
         middlewareSetupFn: sinon.match.func,
         overloadProtection: sinon.match.object

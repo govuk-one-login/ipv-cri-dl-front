@@ -3,7 +3,6 @@ $govuk-assets-path: "/public/";
 @import "../../../node_modules/govuk-frontend/dist/govuk";
 @import "../../../node_modules/@govuk-one-login/frontend-ui/build/all";
 @import "base";
-@import "components/button-spinner";
 
 .govuk-form-group--error-visual {
   border-left: $govuk-border-width-form-group-error solid $govuk-error-colour;
