@@ -1,5 +1,5 @@
 import Controller from "hmpo-form-wizard/lib/controller/index.js";
-import LOGGER from "../../../utils/logger.js";
+import LOGGER, { logError } from "../../../utils/logger.js";
 
 export class LicenceIssuerController extends Controller {
   async saveValues(req, res, next) {
@@ -35,9 +35,7 @@ export class LicenceIssuerController extends Controller {
       }
       return next(new Error(`invalid action: ${action}`));
     } catch (err) {
-      LOGGER.logError(req, err, {
-        messagePrefix: "licence-issuer"
-      });
+      logError(req, err, { message: "licence-issuer: request failed" });
       return next(err);
     }
   }

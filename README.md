@@ -17,10 +17,10 @@ npm install
 - `API_BASE_URL` - URL to the cri-driving-licence-back api.
 - `PORT` - Default port to run webserver on. (Default to `3000`)
 - `SESSION_SECRET` - Secret used when configuring the HMPO session.
+- `LOG_LEVEL` - Log level for all loggers, including Common Express, defaulted to `info`
+- `LOG_LEVEL_DEBUG_NAME_OVERRIDES` - Comma-separated logger name prefixes to log at `debug`, e.g. `di-ipv-cri-uk-driving-licence-front` to debug only this app's logs (`LOG_LEVEL_TRACE_NAME_OVERRIDES` does the same for `trace`)
 - `GOOGLE_ANALYTICS_4_GTM_CONTAINER_ID` - Container ID for GA4 tracking.
-- `UNIVERSAL_ANALYTICS_GTM_CONTAINER_ID` - Container ID for UA tracking.
 - `GA4_ENABLED` - Feature flag to enable GA4, defaulted to `"true"`
-- `UA_ENABLED` - Feature flag to enable UA, defaulted to `"false"`
 - `ANALYTICS_DATA_SENSITIVE` - Redacts all form response data, defaulted to `"true"`. Only to be set to `"false"` if a journey section contains no PII in none text based form controls
 - `GA4_PAGE_VIEW_ENABLED`- Feature flag to enable GA4 page view tracking, defaulted to `"true"`
 - `GA4_FORM_RESPONSE_ENABLED`- Feature flag to enable GA4 form response tracking, defaulted to `"true"`
@@ -28,9 +28,7 @@ npm install
 - `GA4_FORM_CHANGE_ENABLED`- Feature flag to enable GA4 form change tracking, defaulted to `"true"`
 - `GA4_NAVIGATION_ENABLED`- Feature flag to enable GA4 navigation tracking, defaulted to `"true"`
 - `GA4_SELECT_CONTENT_ENABLED`- Feature flag to enable GA4 select content tracking, defaulted to `"true"`
-- `LANGUAGE_TOGGLE_DISABLED` - Feature flag to disable Language Toggle, defaulted to `true`
-- `MAY_2025_REBRAND_ENABLED` - Feature flag to enable the May 2025 GOV.UK branding change, defaults to `false`
-- `USE_PINO_LOGGER` - Feature flag to enable Pino logger (replaces HMPO Logger), defaults to `false`
+- `LANGUAGE_TOGGLE_DISABLED` - Feature flag to disable Language Toggle, defaulted to `"false"`
 
 ### Code Owners
 
