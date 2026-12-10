@@ -22,7 +22,7 @@ updates:
           - "mocha"
           - "chai*"
           - "sinon*"
-          - "nyc"
+          - "c8*"
           - "@cucumber/*"
           - "@playwright/*"
           - "playwright-core"
@@ -46,7 +46,9 @@ updates:
           - "express-*"
 
   - package-ecosystem: docker
-    directory: "/"
+    directories:
+      - "/"
+      - "/test"
     schedule:
       interval: weekly
       day: monday

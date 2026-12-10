@@ -11,22 +11,13 @@ exclude:
   - "src/app/driving-licence/router.js"
   - "src/app/driving-licence/steps.js"
   - "src/app/driving-licence/fields.js"
-
-report-dir: coverage
+reports-dir: coverage
 statements: 60
 branches: 60
 functions: 80
 lines: 60
 watermarks:
-  statements:
-    - 80
-    - 90
-  branches:
-    - 80
-    - 90
-  functions:
-    - 80
-    - 90
-  lines:
-    - 80
-    - 90
+  statements: [60, 80]
+  branches: [60, 80]
+  functions: [80, 90]
+  lines: [60, 80]

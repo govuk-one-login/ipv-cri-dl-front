@@ -1,4 +1,4 @@
-FROM node:22.23.4-bookworm@sha256:63538dfe497cc29dfafdda25ada09b46db68a3f4cc205abf1f5d6bf0913f3384
+FROM node:24.24-bookworm@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
 
 # Install system dependencies for Playwright and AWS CLI
 RUN apt-get update && apt-get install -y \

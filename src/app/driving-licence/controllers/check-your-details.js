@@ -1,7 +1,7 @@
-const LOGGER = require("../../../utils/logger");
-const BaseController = require("hmpo-form-wizard").Controller;
+import Controller from "hmpo-form-wizard/lib/controller/index.js";
+import LOGGER from "../../../utils/logger.js";
 
-class CheckYourDetailsController extends BaseController {
+export class CheckYourDetailsController extends Controller {
   async saveValues(req, res, next) {
     try {
       req.sessionModel.set("detailsNotConfirmed", undefined);
@@ -31,4 +31,3 @@ class CheckYourDetailsController extends BaseController {
     }
   }
 }
-module.exports = CheckYourDetailsController;

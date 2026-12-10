@@ -1,5 +1,5 @@
-const BaseController = require("hmpo-form-wizard").Controller;
-const ConsentController = require("./consent");
+import wizard from "hmpo-form-wizard";
+import { ConsentController } from "./consent.js";
 
 describe("consent controller", () => {
   const consentController = new ConsentController({
@@ -20,8 +20,8 @@ describe("consent controller", () => {
   });
   afterEach(() => sandbox.restore());
 
-  it("should be an instance of BaseController", () => {
-    expect(consentController).to.be.an.instanceOf(BaseController);
+  it("should be an instance of wizard.Controller", () => {
+    expect(consentController).to.be.an.instanceOf(wizard.Controller);
   });
 
   it("should call the next method when posted to", async () => {

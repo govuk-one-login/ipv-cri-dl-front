@@ -1,5 +1,5 @@
-const BaseController = require("hmpo-form-wizard").Controller;
-const CheckYourDetailsController = require("./check-your-details");
+import wizard from "hmpo-form-wizard";
+import { CheckYourDetailsController } from "./check-your-details.js";
 
 describe("check your details controller", () => {
   const checkYourDetailsController = new CheckYourDetailsController({
@@ -20,8 +20,8 @@ describe("check your details controller", () => {
   });
   afterEach(() => sandbox.restore());
 
-  it("should be an instance of BaseController", () => {
-    expect(checkYourDetailsController).to.be.an.instanceOf(BaseController);
+  it("should be an instance of wizard.Controller", () => {
+    expect(checkYourDetailsController).to.be.an.instanceOf(wizard.Controller);
   });
 
   it("should throw an error if action is invalid", async () => {
