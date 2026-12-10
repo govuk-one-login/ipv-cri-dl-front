@@ -1,10 +1,8 @@
-{% extends "base-form.njk" %}
+{% extends "frontend-ui/build/components/bases/identity/identity-base-form.njk" %}
 {% set hmpoPageKey = "consent" %}
-{% set hmpoH1Class = "govuk-heading-l" %}
-{% from "hmpo-form/macro.njk" import hmpoForm %}
-{% from "hmpo-checkboxes/macro.njk" import hmpoCheckboxes %}
-{% from "hmpo-text/macro.njk" import hmpoText %}
-{% from "hmpo-submit/macro.njk" import hmpoSubmit %}
+{% from "frontend-ui/build/components/checkboxes/macro.njk" import checkboxes %}
+{% from "frontend-ui/build/components/text/macro.njk" import text %}
+{% from "frontend-ui/build/components/progress-button/macro.njk" import frontendUiProgressButton %}
 
 {% set isPageDataSensitive = false %}
 {% set statusCode = '200' %}
@@ -16,7 +14,7 @@
 
 {% block mainContent %}
 
-  {% call hmpoForm(ctx) %}
+  {% call form(ctx) %}
 
     {% if (values.licenceIssuer == "DVA") %}
 
@@ -26,16 +24,16 @@
       <p>
         {{ translate("pages.consent.checkDVA") }}
       </p>
-      <h2 >{{ translate("drivingLicence.consentDVA") }}</h2>
+      <h2 class="govuk-heading-m">{{ translate("drivingLicence.consentDVA") }}</h2>
 
-      {{ hmpoText(ctx, {
+      {{ text(ctx, {
         id: "issuerDependent",
         type: "hidden",
         legend: "",
         default: "DVA"
       }) }}
 
-      {{ hmpoCheckboxes(ctx, {
+      {{ checkboxes(ctx, {
         id: "consentDVACheckbox",
         hint: {
           classes: "govuk-label"
@@ -52,16 +50,16 @@
       <p>
         {{ translate("pages.consent.checkDVLA") }}
       </p>
-      <h2 >{{ translate("drivingLicence.consentDVLA") }}</h2>
+      <h2 class="govuk-heading-m">{{ translate("drivingLicence.consentDVLA") }}</h2>
 
-      {{ hmpoText(ctx, {
+      {{ text(ctx, {
         id: "issuerDependent",
         type: "hidden",
         legend: "",
         default: "DVLA"
       }) }}
 
-      {{ hmpoCheckboxes(ctx, {
+      {{ checkboxes(ctx, {
         id: "consentCheckbox",
         hint: {
           classes: "govuk-label"
@@ -70,9 +68,15 @@
 
     {% endif %}
 
-    {{ hmpoSubmit(ctx, {
+    {{ frontendUiProgressButton({
       id: "continue",
-      text: translate("buttons.next")
+      name: "continue",
+      text: translate("buttons.next"),
+      preventDoubleClick: true,
+      translations: {
+        waitingText: translations.progressButton.waitingText,
+        longWaitingText: translations.progressButton.longWaitingText
+      }
     }) }}
 
   {% endcall %}
@@ -83,7 +87,5 @@
 
   {{ super ()}}
   {% include "partials/prevent-enter.html" %}
-  {% include "partials/submit-spinner.html" %}
+  {% include "partials/progress-button.html" %}
 {% endblock %}
-
-{% set footerNavItems = translate("govuk.footerNavItems") %}

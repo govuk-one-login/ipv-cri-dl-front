@@ -1,5 +1,5 @@
 import Controller from "hmpo-form-wizard/lib/controller/index.js";
-import LOGGER from "../../../utils/logger.js";
+import LOGGER, { logError } from "../../../utils/logger.js";
 
 export class CheckYourDetailsController extends Controller {
   async saveValues(req, res, next) {
@@ -24,9 +24,7 @@ export class CheckYourDetailsController extends Controller {
       }
       return next(new Error(`invalid action: ${action}`));
     } catch (err) {
-      LOGGER.logError(req, err, {
-        messagePrefix: "check-your-details"
-      });
+      logError(req, err, { message: "check-your-details: request failed" });
       return next(err);
     }
   }

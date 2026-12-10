@@ -1,4 +1,4 @@
-{% extends "base-page.njk" %}
+{% extends "frontend-ui/build/components/bases/identity/identity-base-page.njk" %}
 {% set hmpoPageKey = "pageNotFound" %}
 
 {% set isPageDataSensitive = false %}
@@ -9,14 +9,14 @@
 {% set isPageDynamic = false %}
 {% set loggedInStatus = true %}
 
-{% from "hmpo-html/macro.njk" import hmpoHtml %}
+{% from "frontend-ui/build/components/html/macro.njk" import html %}
 
 {% block mainContent %}
     <h1 id="header" data-page="{{hmpoPageKey}}" class="govuk-heading-l">
         {{ translate("pageNotFound.title") }}
     </h1>
 
-    {{ hmpoHtml(translate("pageNotFound.content")) }}
+    {{ html(translate("pageNotFound.content")) }}
 {% endblock %}
 
 {% block scripts %}
@@ -26,5 +26,3 @@
     </script>
     {{ super ()}}
 {% endblock %}
-{# generate the specific footer items required for the PYI flows #}
-{% set footerNavItems = translate("govuk.footerNavItems") %}
