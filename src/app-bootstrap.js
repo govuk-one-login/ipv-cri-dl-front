@@ -25,12 +25,7 @@ export const createApp = async () => {
     session: sessionConfig.createSessionConfig(),
     helmet: getHelmetConfig(),
     redis: sessionConfig.isDynamo() ? false : getRedisConfig(),
-    urls: {
-      public: "/public",
-      publicImages: "/public/images"
-    },
     publicDirs: ["../dist/public"],
-    publicImagesDirs: ["../dist/public/images"],
     views: [path.resolve("node_modules/@govuk-one-login/"), "views"],
     middlewareSetupFn: (app) => {
       frontendVitalSignsInitFromApp(app, {

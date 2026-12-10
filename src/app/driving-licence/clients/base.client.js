@@ -1,4 +1,4 @@
-const TIMEOUT_MS = 30_000;
+const TIMEOUT_MS = 30_000; // keep this shorter than the progress button timeout (see partials/progress-button.html)
 
 export const createBaseClient = (req) => {
   const sessionHeader = req.session.tokenId

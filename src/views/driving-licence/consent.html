@@ -2,6 +2,7 @@
 {% set hmpoPageKey = "consent" %}
 {% from "frontend-ui/build/components/checkboxes/macro.njk" import checkboxes %}
 {% from "frontend-ui/build/components/text/macro.njk" import text %}
+{% from "frontend-ui/build/components/progress-button/macro.njk" import frontendUiProgressButton %}
 
 {% set isPageDataSensitive = false %}
 {% set statusCode = '200' %}
@@ -67,9 +68,15 @@
 
     {% endif %}
 
-    {{ submit(ctx, {
+    {{ frontendUiProgressButton({
       id: "continue",
-      text: translate("buttons.next")
+      name: "continue",
+      text: translate("buttons.next"),
+      preventDoubleClick: true,
+      translations: {
+        waitingText: translations.progressButton.waitingText,
+        longWaitingText: translations.progressButton.longWaitingText
+      }
     }) }}
 
   {% endcall %}
@@ -80,7 +87,7 @@
 
   {{ super ()}}
   {% include "partials/prevent-enter.html" %}
-  {% include "partials/submit-spinner.html" %}
+  {% include "partials/progress-button.html" %}
 {% endblock %}
 
 {% set footerNavItems = translate("govuk.footerNavItems") %}
