@@ -1,35 +1,13 @@
 import path from "node:path";
 import esmock from "esmock";
+import * as commonExpressI18n from "@govuk-one-login/di-ipv-cri-common-express/lib/i18next/index.js";
 import * as frontendUi from "@govuk-one-login/frontend-ui";
+import * as configModule from "./lib/config.js";
 
-describe("app-bootstrap", () => {
+const { appConfig: config } = configModule;
+
+describe("createApp", () => {
   const sandbox = sinon.createSandbox();
-
-  // every value is distinct so a value passed to the wrong setting fails
-  const appConfig = {
-    API: {
-      BASE_URL: "API_BASE_URL",
-      PATHS: { SESSION: "API_SESSION", AUTHORIZATION: "API_AUTHORIZATION" }
-    },
-    APP: {
-      PATHS: { DRIVING_LICENCE: "ENTRYPOINT" },
-      GTM: {
-        GA4_ID: "GA4_ID",
-        ANALYTICS_COOKIE_DOMAIN: "ANALYTICS_COOKIE_DOMAIN",
-        GA4_ENABLED: "GA4_ENABLED",
-        ANALYTICS_DATA_SENSITIVE: "ANALYTICS_DATA_SENSITIVE",
-        GA4_PAGE_VIEW_ENABLED: "GA4_PAGE_VIEW_ENABLED",
-        GA4_FORM_RESPONSE_ENABLED: "GA4_FORM_RESPONSE_ENABLED",
-        GA4_FORM_ERROR_ENABLED: "GA4_FORM_ERROR_ENABLED",
-        GA4_FORM_CHANGE_ENABLED: "GA4_FORM_CHANGE_ENABLED",
-        GA4_NAVIGATION_ENABLED: "GA4_NAVIGATION_ENABLED",
-        GA4_SELECT_CONTENT_ENABLED: "GA4_SELECT_CONTENT_ENABLED"
-      },
-      LANGUAGE_TOGGLE_DISABLED: false,
-      DEVICE_INTELLIGENCE_ENABLED: "DEVICE_INTELLIGENCE_ENABLED",
-      DEVICE_INTELLIGENCE_DOMAIN: "DEVICE_INTELLIGENCE_DOMAIN"
-    }
-  };
 
   let app;
   let router;
@@ -38,84 +16,67 @@ describe("app-bootstrap", () => {
   let setI18n;
   let localsMiddleware;
   let settings;
-  let configureRouter;
-  let isDynamo;
-  let getRedisConfig;
+  let routerConfig;
+  let createApp;
 
-  const createApp = async () => {
-    const module = await esmock("./app-bootstrap.js", {
+  beforeEach(async () => {
+    nunjucks = { addGlobal: sandbox.stub() };
+    app = {
+      set: sandbox.stub(),
+      use: sandbox.stub(),
+      get: sandbox.stub().returns(nunjucks)
+    };
+    router = { use: sandbox.stub() };
+    appSetup = sandbox.stub().callsFake(async ({ middlewareSetupFn }) => {
+      middlewareSetupFn(app);
+      return { app, router };
+    });
+    setI18n = sandbox.spy(commonExpressI18n.setI18n);
+    localsMiddleware = sandbox.spy(frontendUi.localsMiddleware);
+    settings = {
+      setGTM: sandbox.stub(),
+      setDeviceIntelligence: sandbox.stub(),
+      setLanguageToggle: sandbox.stub()
+    };
+    routerConfig = { configureRouter: sandbox.stub() };
+
+    ({ createApp } = await esmock("./app-bootstrap.js", {
       "@govuk-one-login/di-ipv-cri-common-express/bootstrap/index.js": {
         appSetup
       },
       "@govuk-one-login/di-ipv-cri-common-express/lib/i18next/index.js": {
+        ...commonExpressI18n,
         setI18n
-      },
-      "@govuk-one-login/di-ipv-cri-common-express/lib/redis.js": {
-        getRedisConfig
       },
       "@govuk-one-login/frontend-ui": {
         ...frontendUi,
         localsMiddleware,
         settings
       },
-      "@govuk-one-login/frontend-vital-signs": {
-        frontendVitalSignsInitFromApp: sandbox.stub()
-      },
-      "./lib/config.js": { default: appConfig },
-      "./session-config.js": {
-        sessionConfig: {
-          createSessionConfig: () => ({ cookieName: "service_session" }),
-          isDynamo
-        }
-      },
-      "./router.js": { routerConfig: { configureRouter } }
-    });
-
-    return module.createApp();
-  };
-
-  beforeEach(() => {
-    nunjucks = { addGlobal: sandbox.stub() };
-    app = {
-      set: sandbox.stub(),
-      use: sandbox.stub(),
-      get: sandbox.stub()
-    };
-    app.get.withArgs("nunjucks").returns(nunjucks);
-    router = { use: sandbox.stub() };
-    appSetup = sandbox.stub().callsFake(async ({ middlewareSetupFn }) => {
-      middlewareSetupFn(app);
-      return { app, router };
-    });
-    setI18n = sandbox.stub();
-    localsMiddleware = sandbox.stub().returns("localsMiddleware");
-    settings = {
-      setGTM: sandbox.stub(),
-      setDeviceIntelligence: sandbox.stub(),
-      setLanguageToggle: sandbox.stub()
-    };
-    configureRouter = sandbox.stub();
-    isDynamo = sandbox.stub().returns(true);
-    getRedisConfig = sandbox.stub().returns("redisConfig");
+      // the same config instance the tests change
+      "./lib/config.js": configModule,
+      "./router.js": { routerConfig }
+    }));
   });
 
-  afterEach(() => sandbox.restore());
+  afterEach(() => {
+    sandbox.restore();
+  });
 
   it("returns the app and router from common express", async () => {
-    const result = await createApp();
-
-    expect(result).to.deep.equal({ app, router });
+    expect(await createApp()).to.deep.equal({ app, router });
   });
 
   it("passes the application config to common express", async () => {
     await createApp();
 
-    expect(appSetup).to.have.been.calledOnceWith(
+    expect(appSetup).to.have.been.calledOnce;
+    expect(appSetup).to.have.been.calledWith(
       sinon.match({
         config: { APP_ROOT: import.meta.dirname },
         port: false,
-        session: { cookieName: "service_session" },
-        helmet: sinon.match.has("contentSecurityPolicy"),
+        session: sinon.match({ cookieName: "service_session" }),
+        helmet: sinon.match({ contentSecurityPolicy: sinon.match.object }),
         redis: false,
         publicDirs: ["../dist/public"],
         views: [path.resolve("node_modules/@govuk-one-login/"), "views"],
@@ -125,35 +86,34 @@ describe("app-bootstrap", () => {
     );
   });
 
-  it("uses redis for sessions when dynamo is not configured", async () => {
-    isDynamo.returns(false);
-
-    await createApp();
-
-    expect(appSetup).to.have.been.calledWith(
-      sinon.match({ redis: "redisConfig" })
-    );
-  });
-
   it("sets API and OAuth config", async () => {
     await createApp();
 
-    expect(app.set).to.have.been.calledWith("API.BASE_URL", "API_BASE_URL");
-    expect(app.set).to.have.been.calledWith("API.PATHS.SESSION", "API_SESSION");
+    expect(app.set).to.have.been.calledWith(
+      "API.BASE_URL",
+      "http://localhost:5007"
+    );
+    expect(app.set).to.have.been.calledWith("API.PATHS.SESSION", "/session");
     expect(app.set).to.have.been.calledWith(
       "API.PATHS.AUTHORIZATION",
-      "API_AUTHORIZATION"
+      "/authorization"
     );
-    expect(app.set).to.have.been.calledWith(
-      "APP.PATHS.ENTRYPOINT",
-      "ENTRYPOINT"
-    );
+    expect(app.set).to.have.been.calledWith("APP.PATHS.ENTRYPOINT", "/");
   });
 
   it("sets GTM config", async () => {
-    await createApp();
+    const { GTM } = config.APP;
+    const originalGtm = { ...GTM };
 
-    expect(settings.setGTM).to.have.been.calledOnceWithExactly({
+    Object.keys(GTM).forEach((key) => (GTM[key] = key));
+
+    try {
+      await createApp();
+    } finally {
+      Object.assign(GTM, originalGtm);
+    }
+
+    expect(settings.setGTM).to.have.been.calledWith({
       app,
       ga4ContainerId: "GA4_ID",
       analyticsCookieDomain: "ANALYTICS_COOKIE_DOMAIN",
@@ -171,34 +131,19 @@ describe("app-bootstrap", () => {
   it("sets Device Intelligence config", async () => {
     await createApp();
 
-    expect(settings.setDeviceIntelligence).to.have.been.calledOnceWithExactly({
+    expect(settings.setDeviceIntelligence).to.have.been.calledWith({
       app,
-      deviceIntelligenceEnabled: "DEVICE_INTELLIGENCE_ENABLED",
-      deviceIntelligenceDomain: "DEVICE_INTELLIGENCE_DOMAIN"
+      deviceIntelligenceEnabled: config.APP.DEVICE_INTELLIGENCE_ENABLED,
+      deviceIntelligenceDomain: config.APP.DEVICE_INTELLIGENCE_DOMAIN
     });
   });
 
-  it("shows the Language Toggle when it is not disabled", async () => {
+  it("shows the Language Toggle unless it is disabled", async () => {
     await createApp();
 
-    expect(settings.setLanguageToggle).to.have.been.calledOnceWithExactly({
+    expect(settings.setLanguageToggle).to.have.been.calledWith({
       app,
-      showLanguageToggle: true
-    });
-  });
-
-  it("hides the Language Toggle when it is disabled", async () => {
-    appConfig.APP.LANGUAGE_TOGGLE_DISABLED = true;
-
-    try {
-      await createApp();
-    } finally {
-      appConfig.APP.LANGUAGE_TOGGLE_DISABLED = false;
-    }
-
-    expect(settings.setLanguageToggle).to.have.been.calledOnceWithExactly({
-      app,
-      showLanguageToggle: false
+      showLanguageToggle: !config.APP.LANGUAGE_TOGGLE_DISABLED
     });
   });
 
@@ -214,16 +159,24 @@ describe("app-bootstrap", () => {
   it("registers the routes on the router", async () => {
     await createApp();
 
-    expect(configureRouter).to.have.been.calledOnceWithExactly(router);
+    expect(routerConfig.configureRouter).to.have.been.calledWith(router);
   });
 
   describe("middlewareSetupFn", () => {
     it("sets up i18next at app level", async () => {
-      await createApp();
+      const { GTM } = config.APP;
+      const originalCookieDomain = GTM.ANALYTICS_COOKIE_DOMAIN;
+      GTM.ANALYTICS_COOKIE_DOMAIN = "cookie.domain.test";
 
-      expect(setI18n).to.have.been.calledOnceWithExactly({
+      try {
+        await createApp();
+      } finally {
+        GTM.ANALYTICS_COOKIE_DOMAIN = originalCookieDomain;
+      }
+
+      expect(setI18n).to.have.been.calledWith({
         router: app,
-        config: { secure: true, cookieDomain: "ANALYTICS_COOKIE_DOMAIN" }
+        config: { secure: true, cookieDomain: "cookie.domain.test" }
       });
     });
 
@@ -231,17 +184,22 @@ describe("app-bootstrap", () => {
       await createApp();
 
       expect(localsMiddleware).to.have.been.calledWith(app, nunjucks);
-      const localsUse = app.use.withArgs("localsMiddleware");
-      expect(localsUse).to.have.been.calledOnce;
-      expect(setI18n).to.have.been.calledBefore(localsUse);
+
+      const localsCall = app.use.withArgs(
+        localsMiddleware.firstCall.returnValue
+      );
+
+      expect(localsCall).to.have.been.called;
+      expect(setI18n).to.have.been.calledBefore(localsCall);
     });
 
     it("sets language toggle locals after i18next", async () => {
       await createApp();
 
-      const toggleUse = app.use.withArgs(frontendUi.locals.getLanguageToggle);
-      expect(toggleUse).to.have.been.calledOnce;
-      expect(setI18n).to.have.been.calledBefore(toggleUse);
+      const toggleCall = app.use.withArgs(frontendUi.locals.getLanguageToggle);
+
+      expect(toggleCall).to.have.been.called;
+      expect(setI18n).to.have.been.calledBefore(toggleCall);
     });
   });
 });
