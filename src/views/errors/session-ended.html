@@ -1,4 +1,4 @@
-{% extends "base-page.njk" %}
+{% extends "frontend-ui/build/components/bases/identity/identity-base-page.njk" %}
 {% set hmpoPageKey = "sessionEnded" %}
 
 {% set isPageDataSensitive = false %}
@@ -14,8 +14,8 @@
         {{ translate("sessionEnded.title") }}
     </h1>
 
-    {% from "hmpo-html/macro.njk" import hmpoHtml %}
-    {{ hmpoHtml(translate("sessionEnded.content")) }}
+    {% from "frontend-ui/build/components/html/macro.njk" import html %}
+    {{ html(translate("sessionEnded.content")) }}
 
 {% endblock %}
 

@@ -1,8 +1,8 @@
 $govuk-assets-path: "/public/";
 
 @import "../../../node_modules/govuk-frontend/dist/govuk";
-@import "../../../node_modules/hmpo-components/all";
 @import "../../../node_modules/@govuk-one-login/frontend-ui/build/all";
+@import "base";
 @import "components/button-spinner";
 
 .govuk-form-group--error-visual {

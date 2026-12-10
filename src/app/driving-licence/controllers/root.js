@@ -1,7 +1,7 @@
 import Controller from "hmpo-form-wizard/lib/controller/index.js";
 import appConfig from "../../../lib/config.js";
 import { personInfoClient } from "../clients/person-info.client.js";
-import LOGGER from "../../../utils/logger.js";
+import { logError } from "../../../utils/logger.js";
 
 export class RootController extends Controller {
   async saveValues(req, res, next) {
@@ -18,7 +18,7 @@ export class RootController extends Controller {
         }
       }
     } catch (err) {
-      LOGGER.logError(req, err, { messagePrefix: "root" });
+      logError(req, err, { message: "root: request failed" });
       return next(err);
     }
 

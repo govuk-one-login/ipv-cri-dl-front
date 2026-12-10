@@ -1,24 +1,26 @@
-import commonExpress from "@govuk-one-login/di-ipv-cri-common-express";
+import { setScenarioHeader } from "@govuk-one-login/di-ipv-cri-common-express/lib/scenario-headers.js";
+import { customFetchMiddleware } from "@govuk-one-login/di-ipv-cri-common-express/lib/custom-fetch.js";
+import { oauth2Router } from "@govuk-one-login/di-ipv-cri-common-express/routes/oauth2/index.js";
+import { redirectAsErrorToCallback } from "@govuk-one-login/di-ipv-cri-common-express/lib/error-handling.js";
+import {
+  frontendUiMiddlewareIdentityBypass,
+  locals
+} from "@govuk-one-login/frontend-ui";
+import wizard from "hmpo-form-wizard";
 import { steps } from "./app/driving-licence/steps.js";
 import { fields } from "./app/driving-licence/fields.js";
 import { featureSet } from "./app/driving-licence/feature-sets.js";
-import { frontendUiMiddlewareIdentityBypass } from "@govuk-one-login/frontend-ui";
-import wizard from "hmpo-form-wizard";
-
-const { getGTM, getDeviceIntelligence } = commonExpress.lib.locals;
-const setScenarioHeaders = commonExpress.lib.scenarioHeaders;
-const customFetch = commonExpress.lib.customFetch.customFetchMiddleware;
 
 export const routerConfig = {
   configureRouter: (router) => {
-    router.use(getGTM);
+    router.use(locals.getGTM);
     router.use(frontendUiMiddlewareIdentityBypass);
-    router.use(getDeviceIntelligence);
-    router.use(setScenarioHeaders);
-    router.use(customFetch);
+    router.use(locals.getDeviceIntelligence);
+    router.use(setScenarioHeader);
+    router.use(customFetchMiddleware);
     router.use(featureSet);
 
-    router.use("/oauth2", commonExpress.routes.oauth2);
+    router.use("/oauth2", oauth2Router);
 
     const wizardOptions = {
       name: "cri-driving-licence-front",
@@ -28,7 +30,7 @@ export const routerConfig = {
 
     router.use(wizard(steps, fields, wizardOptions));
 
-    router.use(commonExpress.lib.errorHandling.redirectAsErrorToCallback);
+    router.use(redirectAsErrorToCallback);
 
     return router;
   }

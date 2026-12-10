@@ -1,7 +1,7 @@
 import Controller from "hmpo-form-wizard/lib/controller/index.js";
 import appConfig from "../../../lib/config.js";
 import { createPersonalDataHeaders } from "@govuk-one-login/frontend-passthrough-headers";
-import LOGGER from "../../../utils/logger.js";
+import LOGGER, { logError } from "../../../utils/logger.js";
 import { checkDrivingLicenceClient } from "../clients/check-driving-licence.client.js";
 
 const {
@@ -59,7 +59,7 @@ export class ValidateController extends Controller {
 
       callback();
     } catch (err) {
-      LOGGER.logError(req, err, { messagePrefix: "validate" });
+      logError(req, err, { message: "validate: request failed" });
       callback(err);
     }
   }

@@ -63,7 +63,10 @@
         }
       },
       "response": {
-        "status": 200
+        "status": 200,
+        "jsonBody": {
+          "retry": false
+        }
       }
     },
     {
