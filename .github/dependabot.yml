@@ -46,7 +46,9 @@ updates:
           - "express-*"
 
   - package-ecosystem: docker
-    directory: "/"
+    directories:
+      - "/"
+      - "/test"
     schedule:
       interval: weekly
       day: monday
