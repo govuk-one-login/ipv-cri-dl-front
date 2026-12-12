@@ -250,7 +250,15 @@ autocomplete: "family-name"
     }) }}
         {% endif %}
 
-        {{ hmpoSubmit(ctx, {id: "continue", text: translate("buttons.next")}) }}
+        {{ hmpoSubmit(ctx, {
+            id: "continue",
+            text: translate("buttons.next"),
+            attributes: {
+                "data-nav": true,
+                "data-link": "/validate"
+            }
+          }) }}
+
 
         {% endcall %}
 

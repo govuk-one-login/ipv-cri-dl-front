@@ -36,7 +36,13 @@
 }) }}
 
 {% block submitButton %}
-    {{ hmpoSubmit(ctx, {id: 'continue'}) }}
+    {{ hmpoSubmit(ctx, {
+        id: 'continue',
+        attributes: {
+            "data-nav": true,
+            "data-link": "/details"
+        }
+    }) }}
 
 {% endblock %}
 

@@ -186,7 +186,14 @@
             id: "confirmDetails"
         }) }}
 
-        {{ hmpoSubmit(ctx, {id: "continue", text: translate("pages.check-your-details.confirmButton")}) }}
+        {{ hmpoSubmit(ctx, {
+            id: "continue",
+            text: translate("pages.check-your-details.confirmButton"),
+            attributes: {
+              "data-nav": true,
+              "data-link": "/consent"
+            }
+        }) }}
 
     {% endcall %}
 
