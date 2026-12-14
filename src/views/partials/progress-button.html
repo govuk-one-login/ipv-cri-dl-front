@@ -1,0 +1,5 @@
+<script type="module" {% if cspNonce %} nonce="{{ cspNonce }}"{% endif %}>
+  import { initialiseProgressButtons } from "/public/javascripts/frontend-ui.js";
+
+  initialiseProgressButtons(document, 40000); // keep this longer than the API timeout (see base.client.js)
+</script>

@@ -15,8 +15,6 @@ const compat = new FlatCompat({
 export default [
   {
     ignores: [
-      "src/app.test.js",
-      "src/app-setup.test.js",
       "**/dist",
       "**/*.cjs",
       "reports/**/*",
@@ -53,6 +51,12 @@ export default [
           next: "*"
         }
       ]
+    }
+  },
+  {
+    files: ["src/app.js"],
+    rules: {
+      "no-console": "off"
     }
   },
   {

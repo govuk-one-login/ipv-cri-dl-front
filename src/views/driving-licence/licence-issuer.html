@@ -1,12 +1,8 @@
-{% extends "base-form.njk" %}
+{% extends "frontend-ui/build/components/bases/identity/identity-base-form.njk" %}
 {% set hmpoPageKey = "licence-issuer" %}
-{% set hmpoH1Class = "govuk-heading-l" %}
-{% from "hmpo-text/macro.njk" import hmpoText %}
-{% from "hmpo-form/macro.njk" import hmpoForm %}
-{% from "hmpo-radios/macro.njk" import hmpoRadios %}
+{% from "frontend-ui/build/components/radios/macro.njk" import radios %}
 {% from "govuk/components/details/macro.njk" import govukDetails %}
-{% from "hmpo-details/macro.njk" import hmpoDetails %}
-{% from "hmpo-submit/macro.njk" import hmpoSubmit %}
+{% from "frontend-ui/build/components/progress-button/macro.njk" import frontendUiProgressButton %}
 
 {% set isPageDataSensitive = false %}
 {% set statusCode = '200' %}
@@ -17,37 +13,44 @@
 {% set loggedInStatus = true %}
 
 {% block mainContent %}
-{% set title = translate("licence-issuer.title") %}
-{% call hmpoForm(ctx) %}
-{{ hmpoRadios(ctx, {
-   id: "licenceIssuer",
-   fieldset: {
+  {% set title = translate("licence-issuer.title") %}
+  {% call form(ctx) %}
+    {{ radios(ctx, {
+      id: "licenceIssuer",
+      fieldset: {
         legend: {
-            text: title,
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
+          text: title,
+          isPageHeading: true,
+          classes: "govuk-fieldset__legend--l"
         }
-    }
-}) }}
+      }
+    }) }}
 
-{{ govukDetails({
-        summaryText: translate("pages.licence-issuer.details.summary"),
-        text: translate("pages.licence-issuer.details.text")
-}) }}
+    {{ govukDetails({
+      summaryText: translate("pages.licence-issuer.details.summary"),
+      text: translate("pages.licence-issuer.details.text")
+    }) }}
 
-{% block submitButton %}
-    {{ hmpoSubmit(ctx, {id: 'continue'}) }}
+    {% block submitButton %}
+      {{ frontendUiProgressButton({
+        id: "continue",
+        name: "continue",
+        text: translate("buttons.next"),
+        preventDoubleClick: true,
+        translations: {
+          waitingText: translations.progressButton.waitingText,
+          longWaitingText: translations.progressButton.longWaitingText
+        }
+      }) }}
 
-{% endblock %}
+    {% endblock %}
 
-{% endcall %}
+  {% endcall %}
 
 {% endblock %}
 
 {% block scripts %}
   {% include "partials/prevent-enter.html" %}
-  {% include "partials/submit-spinner.html" %}
+  {% include "partials/progress-button.html" %}
   {{ super ()}}
 {% endblock %}
-
-{% set footerNavItems = translate("govuk.footerNavItems") %}
