@@ -5,6 +5,7 @@
       "product": "DrivingLicence-CRI",
       "component": "ipv-cri-dl-front",
       "promotionType": "securePipelines",
+      "service-tag": "ipv-cri-driving-permit",
       "automated": [
         {
           "phase": "pre-merge",
