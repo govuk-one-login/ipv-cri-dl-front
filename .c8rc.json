@@ -9,7 +9,6 @@
     "**/*.test.js",
     "src/dynamo-session-config.js",
     "src/app.js",
-    "src/app/shared/oauth.js",
     "src/app/driving-licence/router.js",
     "src/app/driving-licence/steps.js",
     "src/app/driving-licence/fields.js"
